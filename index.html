@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveU Solo PRO — Operator Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E03B2D;
+  --red-dim: #8B2019;
+  --teal: #00C8D4;
+  --teal-dim: #006D75;
+  --amber: #FF9500;
+  --green: #00D46A;
+  --bg: #080C14;
+  --bg2: #0D1521;
+  --bg3: #111927;
+  --bg4: #172133;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #E8EAF0;
+  --text-dim: #7A8499;
+  --text-mid: #A8B2C4;
+  --white: #ffffff;
+  --navy: #0F1E35;
+  --glow-red: 0 0 20px rgba(224,59,45,0.35);
+  --glow-teal: 0 0 20px rgba(0,200,212,0.3);
+  --sidebar-w: 260px;
+  --header-h: 56px;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* Scanline overlay */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+}
+
+/* ─── HEADER ─────────────────────────────────────────────────────────────── */
+header {
+  position: fixed; top:0; left:0; right:0; height: var(--header-h);
+  background: rgba(8,12,20,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px;
+  z-index: 1000;
+}
+
+.header-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.logo-badge {
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header-unit {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 20px;
+}
+
+.unit-pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--teal);
+  background: rgba(0,200,212,0.08);
+  border: 1px solid rgba(0,200,212,0.2);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.8s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--green);
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(0.8); }
+}
+
+/* ─── SIDEBAR ────────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: var(--header-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 900;
+  padding: 20px 0 40px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg4) transparent;
+}
+
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+
+.sidebar-group {
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+
+.sidebar-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 12px 8px 6px;
+  display: block;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 400;
+  text-decoration: none;
+  border: 1px solid transparent;
+  margin-bottom: 1px;
+}
+
+.nav-item:hover {
+  background: var(--bg3);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.nav-item.active {
+  background: rgba(224,59,45,0.1);
+  color: var(--red);
+  border-color: rgba(224,59,45,0.2);
+  font-weight: 500;
+}
+
+.nav-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: inherit;
+  opacity: 0.6;
+  min-width: 18px;
+}
+
+/* ─── MAIN ───────────────────────────────────────────────────────────────── */
+main {
+  margin-left: var(--sidebar-w);
+  padding-top: var(--header-h);
+  min-height: 100vh;
+}
+
+/* ─── SECTIONS ───────────────────────────────────────────────────────────── */
+.section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex; align-items: flex-start; gap: 20px;
+  margin-bottom: 32px;
+}
+
+.section-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--red);
+  background: rgba(224,59,45,0.1);
+  border: 1px solid rgba(224,59,45,0.25);
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--teal);
+  letter-spacing: -0.01em;
+  margin: 32px 0 14px;
+}
+
+h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin: 20px 0 8px;
+}
+
+p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.7; margin-bottom: 12px; }
+p b, p strong { color: var(--text); font-weight: 500; }
+p a { color: var(--teal); text-decoration: none; }
+p a:hover { text-decoration: underline; }
+
+/* ─── HERO ───────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 80px 40px 64px;
+  max-width: none;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(224,59,45,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(0,200,212,0.04) 0%, transparent 70%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+  background-image: linear-gradient(var(--border2) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border2) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 860px; margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 24px; height: 1px; background: var(--red);
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 3.5rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.hero-title span { color: var(--red); }
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+
+.meta-chip {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  color: var(--text-mid);
+  background: rgba(255,255,255,0.03);
+  letter-spacing: 0.05em;
+}
+
+.meta-chip.red { border-color: rgba(224,59,45,0.3); color: var(--red); background: rgba(224,59,45,0.06); }
+.meta-chip.teal { border-color: rgba(0,200,212,0.3); color: var(--teal); background: rgba(0,200,212,0.06); }
+
+/* ─── CARDS ──────────────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  transition: all 0.2s;
+}
+
+.card:hover { border-color: var(--border2); background: var(--bg4); }
+
+.card-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.card-icon.red { background: rgba(224,59,45,0.15); }
+.card-icon.teal { background: rgba(0,200,212,0.12); }
+.card-icon.amber { background: rgba(255,149,0,0.12); }
+.card-icon.green { background: rgba(0,212,106,0.12); }
+.card-icon.purple { background: rgba(130,80,255,0.12); }
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.card-body { font-size: 0.78rem; color: var(--text-dim); line-height: 1.55; }
+
+/* ─── CALLOUT BOXES ──────────────────────────────────────────────────────── */
+.callout {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.callout-icon { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display:flex;align-items:center;justify-content:center; font-size:0.7rem; font-weight:700; margin-top:1px; }
+
+.callout.tip { background: rgba(0,212,106,0.06); border: 1px solid rgba(0,212,106,0.18); color: #8BE8B8; }
+.callout.tip .callout-icon { background: rgba(0,212,106,0.2); color: var(--green); }
+.callout.warn { background: rgba(255,149,0,0.06); border: 1px solid rgba(255,149,0,0.2); color: #FFCC80; }
+.callout.warn .callout-icon { background: rgba(255,149,0,0.2); color: var(--amber); }
+.callout.note { background: rgba(0,200,212,0.06); border: 1px solid rgba(0,200,212,0.18); color: #80DEEA; }
+.callout.note .callout-icon { background: rgba(0,200,212,0.2); color: var(--teal); }
+.callout.imp { background: rgba(224,59,45,0.06); border: 1px solid rgba(224,59,45,0.2); color: #FFAB9F; }
+.callout.imp .callout-icon { background: rgba(224,59,45,0.2); color: var(--red); }
+
+.callout-content strong { display:block; margin-bottom:3px; font-weight:600; }
+
+/* ─── TABLES ─────────────────────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.data-table thead tr {
+  background: var(--navy);
+  color: var(--text);
+}
+
+.data-table thead th {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border2);
+  color: var(--text-dim);
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.data-table tbody tr:last-child { border-bottom: none; }
+.data-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+.data-table tbody tr:nth-child(even):hover { background: rgba(255,255,255,0.03); }
+
+.data-table td {
+  padding: 10px 14px;
+  color: var(--text-mid);
+  vertical-align: top;
+}
+
+.data-table td:first-child {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--teal);
+  font-weight: 400;
+}
+
+/* ─── STEPS ──────────────────────────────────────────────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+
+.step {
+  display: flex; gap: 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  transition: all 0.2s;
+}
+
+.step:hover { border-color: var(--border2); }
+
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-content {}
+.step-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.88rem; color: var(--white); margin-bottom: 3px; }
+.step-body { font-size: 0.8rem; color: var(--text-dim); line-height: 1.55; }
+
+/* ─── SPEC TABLE ─────────────────────────────────────────────────────────── */
+.spec-group { margin: 20px 0; }
+
+.spec-group-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  padding: 8px 14px;
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.spec-row {
+  display: flex;
+  border: 1px solid var(--border);
+  border-top: none;
+  transition: background 0.15s;
+}
+
+.spec-row:last-child { border-radius: 0 0 8px 8px; }
+.spec-row:hover { background: rgba(255,255,255,0.02); }
+.spec-row:nth-child(even) { background: rgba(255,255,255,0.012); }
+
+.spec-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--teal);
+  padding: 9px 14px;
+  width: 45%;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.spec-val {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  padding: 9px 14px;
+  flex: 1;
+}
+
+/* ─── TROUBLESHOOTING ACCORDION ──────────────────────────────────────────── */
+.accordion { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
+
+.acc-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.acc-item.open { border-color: rgba(224,59,45,0.35); }
+
+.acc-trigger {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  background: var(--bg3);
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.acc-trigger:hover { background: var(--bg4); }
+.acc-item.open .acc-trigger { background: rgba(224,59,45,0.07); }
+
+.acc-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(224,59,45,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; color: var(--red); flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.acc-item.open .acc-icon { transform: rotate(45deg); }
+
+.acc-label {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 500;
+  flex: 1;
+}
+
+.acc-body {
+  display: none;
+  padding: 14px 16px;
+  background: var(--bg2);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+  border-top: 1px solid var(--border);
+}
+
+.acc-item.open .acc-body { display: block; }
+
+/* ─── DIAGRAMS ───────────────────────────────────────────────────────────── */
+.diagram-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+.diagram-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.diagram-title::before {
+  content:'';
+  width:16px; height:1px; background:var(--teal);
+}
+
+/* ─── UNIT DIAGRAM SVG area ──────────────────────────────────────────────── */
+.unit-svg-wrap {
+  width: 100%; overflow-x: auto;
+}
+
+/* ─── NETWORK FLOW DIAGRAM ───────────────────────────────────────────────── */
+.net-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.net-inputs { display: flex; flex-direction: column; gap: 10px; }
+
+.net-link {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.net-link:hover { border-color: var(--border2); }
+
+.net-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.net-dot.green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.net-dot.amber { background: var(--amber); box-shadow: 0 0 6px var(--amber); animation-delay: 0.4s; }
+.net-dot.teal { background: var(--teal); box-shadow: 0 0 6px var(--teal); animation-delay: 0.8s; }
+.net-dot.red { background: var(--red); box-shadow: 0 0 6px var(--red); animation-delay: 1.2s; }
+
+.net-link-label { font-size: 0.78rem; color: var(--text); font-weight: 500; }
+.net-link-sub { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--text-dim); }
+
+.net-arrows { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.net-arrow-line { width: 2px; flex: 1; background: linear-gradient(to bottom, transparent, var(--teal-dim), var(--teal-dim), transparent); }
+
+.net-center {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0;
+}
+
+.lrt-box {
+  background: linear-gradient(135deg, var(--navy), var(--bg4));
+  border: 2px solid rgba(0,200,212,0.3);
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,200,212,0.1);
+}
+
+.lrt-box-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.lrt-box-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.lrt-box-sub { font-size: 0.7rem; color: var(--text-dim); }
+
+.net-output { display: flex; flex-direction: column; gap: 10px; }
+
+.net-dest {
+  background: rgba(0,200,212,0.06);
+  border: 1px solid rgba(0,200,212,0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.net-dest-label { font-size: 0.8rem; color: var(--teal); font-weight: 600; margin-bottom: 2px; }
+.net-dest-sub { font-size: 0.7rem; color: var(--text-dim); }
+
+/* Flow arrows between net boxes */
+.flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.flow-arrow {
+  font-size: 0.9rem;
+  color: var(--teal);
+  opacity: 0.5;
+}
+
+/* ─── WORKFLOW DIAGRAM ───────────────────────────────────────────────────── */
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  position: relative;
+  margin: 16px 0;
+}
+
+.wf-step {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.wf-step:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.wf-step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 auto 10px;
+}
+
+.wf-step-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.wf-step-body { font-size: 0.72rem; color: var(--text-dim); line-height: 1.4; }
+
+/* ─── HARDWARE DIAGRAM ───────────────────────────────────────────────────── */
+.hw-diagram {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 16px 0;
+}
+
+.panel-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.panel-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 10px 14px;
+  background: var(--navy);
+  border-bottom: 1px solid var(--border);
+}
+
+.port-list { padding: 8px 0; }
+
+.port-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+  cursor: default;
+}
+
+.port-row:last-child { border-bottom: none; }
+.port-row:hover { background: rgba(255,255,255,0.03); }
+
+.port-indicator {
+  width: 10px; height: 10px; border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.port-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text);
+  flex: 1;
+}
+
+.port-desc { font-size: 0.72rem; color: var(--text-dim); }
+
+/* ─── STATUS SCREEN MOCKUP ───────────────────────────────────────────────── */
+.screen-mockup {
+  background: #030710;
+  border: 2px solid #1A2A3A;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'Space Mono', monospace;
+  max-width: 300px;
+  box-shadow: 0 0 40px rgba(0,200,212,0.1), inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.screen-header {
+  display: flex; justify-content: space-between;
+  font-size: 0.6rem;
+  color: var(--teal);
+  border-bottom: 1px solid #1A2A3A;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  letter-spacing: 0.08em;
+}
+
+.screen-status {
+  font-size: 0.65rem;
+  color: var(--green);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.screen-bitrate {
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.screen-res { font-size: 0.6rem; color: var(--text-dim); margin-bottom: 12px; }
+
+.screen-bars { display: flex; gap: 4px; align-items: flex-end; height: 40px; }
+
+.screen-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+
+.screen-bar {
+  width: 22px; border-radius: 2px;
+  transition: height 0.3s;
+}
+
+.screen-bar-label { font-size: 0.5rem; color: var(--text-dim); }
+
+.screen-dest { font-size: 0.55rem; color: #444; margin-top: 10px; }
+.screen-dest span { color: var(--teal); }
+
+/* ─── QUICK REF CARD ─────────────────────────────────────────────────────── */
+.qref {
+  background: var(--navy);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.qref-group-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+.qref-item {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.8rem;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+
+.qref-item:last-child { border-bottom: none; }
+.qref-key { color: var(--text-dim); font-size: 0.78rem; flex-shrink: 0; }
+.qref-val { color: var(--text); font-weight: 500; text-align: right; font-size: 0.78rem; }
+
+/* ─── LRT EXPLANATION ────────────────────────────────────────────────────── */
+.lrt-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.lrt-feature {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  border-top: 2px solid var(--teal-dim);
+}
+
+.lrt-feature-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+
+.lrt-feature-body { font-size: 0.75rem; color: var(--text-dim); line-height: 1.5; }
+
+/* ─── BITRATE TABLE ──────────────────────────────────────────────────────── */
+.rec-table { width:100%; border-collapse:collapse; font-size:0.8rem; margin:16px 0; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.rec-table thead th { background:var(--red-dim); color:var(--white); font-family:'Syne',sans-serif; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; padding:10px 12px; text-align:left; border:none; }
+.rec-table tbody tr:nth-child(even) { background:rgba(255,255,255,0.015); }
+.rec-table tbody tr:hover { background:rgba(255,255,255,0.03); }
+.rec-table td { padding:9px 12px; color:var(--text-mid); border-bottom:1px solid var(--border); }
+.rec-table td:first-child { color:var(--text); font-weight:500; }
+.rec-table tbody tr:last-child td { border-bottom:none; }
+
+/* ─── BADGE ──────────────────────────────────────────────────────────────── */
+.badge {
+  display:inline-block; padding:2px 8px; border-radius:4px; font-family:'Space Mono',monospace; font-size:0.6rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin:2px;
+}
+.badge.green { background:rgba(0,212,106,0.15); color:var(--green); border:1px solid rgba(0,212,106,0.25); }
+.badge.amber { background:rgba(255,149,0,0.15); color:var(--amber); border:1px solid rgba(255,149,0,0.25); }
+.badge.red { background:rgba(224,59,45,0.15); color:var(--red); border:1px solid rgba(224,59,45,0.25); }
+.badge.teal { background:rgba(0,200,212,0.12); color:var(--teal); border:1px solid rgba(0,200,212,0.22); }
+
+/* ─── SCROLL PROGRESS ────────────────────────────────────────────────────── */
+.progress-bar {
+  position: fixed; top: var(--header-h); left: 0; right: 0; height: 2px; z-index: 1001;
+  background: transparent;
+}
+
+.progress-fill {
+  height: 100%; background: var(--red); width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(224,59,45,0.5);
+}
+
+/* ─── TOOLTIP ────────────────────────────────────────────────────────────── */
+[data-tip] { position: relative; cursor: help; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0; transition: opacity 0.2s;
+  z-index: 100;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+}
+
+[data-tip]:hover::after { opacity: 1; }
+
+/* ─── BULLETS ────────────────────────────────────────────────────────────── */
+ul.guide { list-style:none; padding:0; margin:10px 0; }
+ul.guide li {
+  padding: 5px 0 5px 18px;
+  position: relative;
+  font-size: 0.83rem;
+  color: var(--text-mid);
+  line-height: 1.55;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+ul.guide li:last-child { border-bottom: none; }
+ul.guide li::before {
+  content: '›';
+  position: absolute; left: 0;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────────── */
+footer {
+  margin-left: var(--sidebar-w);
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.footer-text { font-family:'Space Mono',monospace; font-size:0.62rem; color:var(--text-dim); }
+
+/* ─── MOBILE ─────────────────────────────────────────────────────────────── */
+@media (max-width:768px) {
+  :root { --sidebar-w:0px; }
+  .sidebar { transform: translateX(-260px); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); --sidebar-w: 260px; }
+  main, footer { margin-left: 0; }
+  .hero-title { font-size: 2.4rem; }
+  .section { padding: 40px 20px; }
+  .workflow { grid-template-columns: 1fr 1fr; }
+  .hw-diagram { grid-template-columns: 1fr; }
+  .net-diagram { grid-template-columns: 1fr; }
+  .net-center { display: none; }
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────────────────── */
+.fade-in { opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s; }
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* Delay helpers */
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- Header -->
+<header>
+  <div class="header-logo">
+    <span>LiveU</span>
+    <span class="logo-badge">PRO</span>
+    <span style="font-weight:300;color:var(--text-dim);font-size:0.85rem;margin-left:4px;">Solo PRO</span>
+  </div>
+  <div class="header-unit">
+    <div class="live-dot" data-tip="Unit Online"></div>
+    <div class="unit-pill">UNIT: 2449-487 &nbsp;|&nbsp; S/N: 3S2449-48711</div>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <span class="sidebar-label">Getting Started</span>
+    <a class="nav-item active" href="#intro" onclick="setActive(this)"><span class="nav-num">01</span> Overview</a>
+    <a class="nav-item" href="#hardware" onclick="setActive(this)"><span class="nav-num">02</span> Hardware Layout</a>
+    <a class="nav-item" href="#box" onclick="setActive(this)"><span class="nav-num">03</span> Box Contents</a>
+    <a class="nav-item" href="#setup" onclick="setActive(this)"><span class="nav-num">04</span> First-Time Setup</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-label">Operation</span>
+    <a class="nav-item" href="#power" onclick="setActive(this)"><span class="nav-num">05</span> Power & Navigation</a>
+    <a class="nav-item" href="#network" onclick="setActive(this)"><span class="nav-num">06</span> Network Config</a>
+    <a class="nav-item" href="#camera" onclick="setActive(this)"><span class="nav-num">07</span> Camera Input</a>
+    <a class="nav-item" href="#portal" onclick="setActive(this)"><span class="nav-num">08</span> Portal Config</a>
+    <a class="nav-item" href="#streaming" onclick="setActive(this)"><span class="nav-num">09</span> Live Streaming</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-label">Settings & Reference</span>
+    <a class="nav-item" href="#av" onclick="setActive(this)"><span class="nav-num">10</span> Video & Audio</a>
+    <a class="nav-item" href="#lrt" onclick="setActive(this)"><span class="nav-num">11</span> LRT Technology</a>
+    <a class="nav-item" href="#advanced" onclick="setActive(this)"><span class="nav-num">12</span> Advanced</a>
+    <a class="nav-item" href="#trouble" onclick="setActive(this)"><span class="nav-num">13</span> Troubleshooting</a>
+    <a class="nav-item" href="#specs" onclick="setActive(this)"><span class="nav-num">14</span> Specifications</a>
+    <a class="nav-item" href="#tips" onclick="setActive(this)"><span class="nav-num">15</span> Pro Tips</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero" id="intro">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Complete Operator Guide</div>
+    <div class="hero-title">Solo <span>PRO</span></div>
+    <div class="hero-subtitle">From first boot to live broadcast. Everything you need to operate the LiveU Solo PRO at broadcast standard.</div>
+    <div class="hero-meta">
+      <div class="meta-chip red">HDMI 2.0 Model</div>
+      <div class="meta-chip teal">SW: 10.6.4.C3685.G</div>
+      <div class="meta-chip">S/N: 3S2449-48711</div>
+      <div class="meta-chip">LRT Bonding</div>
+      <div class="meta-chip">4K · HEVC · 5G</div>
+    </div>
+  </div>
+</div>
+
+<!-- What is it -->
+<div class="section fade-in" style="border-top:none;">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-title">Introduction</div>
+      <div class="section-sub">What the Solo PRO does and why it is different</div>
+    </div>
+  </div>
+
+  <p>The LiveU Solo PRO is a professional-grade portable video uplink encoder. It simultaneously bonds multiple internet connections using <strong>LiveU Reliable Transport (LRT)</strong> technology, keeping your live stream on air even when individual network links degrade or fail. This is the same bonding technology deployed by global broadcast networks and news agencies worldwide.</p>
+
+  <div class="card-grid">
+    <div class="card fade-in d1">
+      <div class="card-icon red">🔗</div>
+      <div class="card-title">LRT Bonding</div>
+      <div class="card-body">Combines WiFi, Ethernet, and up to 4 cellular modems into one resilient uplink. No single point of failure.</div>
+    </div>
+    <div class="card fade-in d2">
+      <div class="card-icon teal">🎬</div>
+      <div class="card-title">4K + HEVC</div>
+      <div class="card-body">Supports up to 4K60 with HEVC encoding. Same quality as H.264 at half the bandwidth.</div>
+    </div>
+    <div class="card fade-in d3">
+      <div class="card-icon amber">🌐</div>
+      <div class="card-title">Cloud Control</div>
+      <div class="card-body">Fully managed via solo.liveu.tv in any browser. Configure destinations, monitor bitrate, and start/stop streams remotely.</div>
+    </div>
+    <div class="card fade-in d1">
+      <div class="card-icon green">📡</div>
+      <div class="card-title">5G Ready</div>
+      <div class="card-body">Supports 4G LTE and 5G via external USB modems. Future-proof for next-gen cellular networks.</div>
+    </div>
+    <div class="card fade-in d2">
+      <div class="card-icon purple">⚡</div>
+      <div class="card-title">One-Touch Go Live</div>
+      <div class="card-body">Single button press on the unit to start streaming. Pre-configure everything on the portal before the event.</div>
+    </div>
+    <div class="card fade-in d3">
+      <div class="card-icon red">🔋</div>
+      <div class="card-title">3-Hour Battery</div>
+      <div class="card-body">Internal battery for standalone field operation. USB-C and DC power input for extended fixed deployments.</div>
+    </div>
+  </div>
+
+  <h2>How It Works — LRT Architecture</h2>
+
+  <div class="diagram-wrap fade-in">
+    <div class="diagram-title">Multi-Link Bonding — Signal Flow</div>
+    <div class="net-diagram">
+      <div class="net-inputs">
+        <div class="net-link">
+          <div class="net-dot green"></div>
+          <div>
+            <div class="net-link-label">WiFi 802.11ac</div>
+            <div class="net-link-sub">Internal MIMO antenna</div>
+          </div>
+          <span class="badge green">Active</span>
+        </div>
+        <div class="net-link">
+          <div class="net-dot teal"></div>
+          <div>
+            <div class="net-link-label">Ethernet RJ-45</div>
+            <div class="net-link-sub">Wired LAN / router</div>
+          </div>
+          <span class="badge teal">Active</span>
+        </div>
+        <div class="net-link">
+          <div class="net-dot amber"></div>
+          <div>
+            <div class="net-link-label">USB Modem 1</div>
+            <div class="net-link-sub">4G LTE / 5G cellular</div>
+          </div>
+          <span class="badge amber">Active</span>
+        </div>
+        <div class="net-link">
+          <div class="net-dot red"></div>
+          <div>
+            <div class="net-link-label">USB Modem 2</div>
+            <div class="net-link-sub">4G LTE / 5G cellular</div>
+          </div>
+          <span class="badge amber">Active</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 12px;">
+        <div style="font-size:1.5rem;color:var(--teal);opacity:0.4;writing-mode:initial;">→→→</div>
+        <div class="lrt-box">
+          <div class="lrt-box-label">Bonding Engine</div>
+          <div class="lrt-box-title">Solo PRO</div>
+          <div class="lrt-box-sub">LRT Protocol</div>
+        </div>
+        <div style="font-size:1.5rem;color:var(--red);opacity:0.4;">→→→</div>
+      </div>
+
+      <div class="net-output">
+        <div class="net-dest">
+          <div class="net-dest-label">☁️ LRT Cloud</div>
+          <div class="net-dest-sub">LiveU Servers</div>
+        </div>
+        <div style="text-align:center;font-size:0.65rem;color:var(--text-dim);padding:4px 0;">Converts LRT → RTMP/SRT</div>
+        <div class="net-dest">
+          <div class="net-dest-label">🎯 Destination</div>
+          <div class="net-dest-sub">YouTube · Facebook · RTMP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HARDWARE -->
+<div class="section fade-in" id="hardware">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-title">Hardware Layout</div>
+      <div class="section-sub">Physical controls, ports, and display</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start;margin-bottom:24px;">
+    <div>
+      <p>The Solo PRO features a 2.2" colour LCD display for real-time monitoring, a rotating jog/scroll wheel for menu navigation, a dedicated Start/Stop stream button, power button, and back button — all on the front face. Connectivity ports are split across the right and left panels.</p>
+      <h2>Front Panel — Live Status Screen</h2>
+      <div class="screen-mockup">
+        <div class="screen-header">
+          <span>LIVEU SOLO PRO</span>
+          <span id="screen-time">--:--</span>
+        </div>
+        <div class="screen-status">
+          <div class="live-dot"></div>
+          <span>STREAMING</span>
+        </div>
+        <div class="screen-bitrate" id="screen-bitrate">4.2 Mbps</div>
+        <div class="screen-res">1080p30 · H.264 · Dest: YouTube Live</div>
+        <div class="screen-bars" id="screen-bars">
+          <div class="screen-bar-wrap"><div class="screen-bar" style="height:34px;background:var(--green);"></div><div class="screen-bar-label">WiFi</div></div>
+          <div class="screen-bar-wrap"><div class="screen-bar" style="height:28px;background:var(--teal);"></div><div class="screen-bar-label">ETH</div></div>
+          <div class="screen-bar-wrap"><div class="screen-bar" style="height:20px;background:var(--amber);"></div><div class="screen-bar-label">USB1</div></div>
+          <div class="screen-bar-wrap"><div class="screen-bar" style="height:10px;background:var(--red);"></div><div class="screen-bar-label">USB2</div></div>
+        </div>
+        <div class="screen-dest">Dest: <span>YouTube Live</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Controls</h2>
+      <table class="data-table" style="min-width:280px">
+        <thead><tr><th>Button</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>▶ Play/Stream</td><td>Short press: Start or stop stream</td></tr>
+          <tr><td>⏻ Power</td><td>Hold 2s: On &nbsp;|&nbsp; Hold 5s: Off</td></tr>
+          <tr><td>⚙ Jog Wheel</td><td>Rotate: Navigate &nbsp;|&nbsp; Press: Select</td></tr>
+          <tr><td>↩ Back</td><td>Return to previous screen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Port Reference</h2>
+  <div class="hw-diagram fade-in">
+    <div class="panel-box">
+      <div class="panel-title">Right Panel</div>
+      <div class="port-list">
+        <div class="port-row">
+          <div class="port-indicator" style="background:#FFD700;border-radius:2px;"></div>
+          <div class="port-name">HDMI 2.0 IN</div>
+          <div class="port-desc">Camera / video source input</div>
+        </div>
+        <div class="port-row">
+          <div class="port-indicator" style="background:var(--teal);border-radius:50%;"></div>
+          <div class="port-name">USB-A (Modem 1)</div>
+          <div class="port-desc">4G/5G USB modem + power</div>
+        </div>
+        <div class="port-row">
+          <div class="port-indicator" style="background:var(--teal);border-radius:50%;"></div>
+          <div class="port-name">USB-A (Modem 2)</div>
+          <div class="port-desc">4G/5G USB modem + power</div>
+        </div>
+        <div class="port-row">
+          <div class="port-indicator" style="background:var(--amber);border-radius:50%;"></div>
+          <div class="port-name">USB-C</div>
+          <div class="port-desc">Power input only (45W+ PD)</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">Left Panel</div>
+      <div class="port-list">
+        <div class="port-row">
+          <div class="port-indicator" style="background:var(--green);border-radius:2px;"></div>
+          <div class="port-name">RJ-45 Ethernet</div>
+          <div class="port-desc">Wired LAN connection</div>
+        </div>
+        <div class="port-row">
+          <div class="port-indicator" style="background:var(--amber);border-radius:50%;"></div>
+          <div class="port-name">DC In (16V/4A)</div>
+          <div class="port-desc">Primary power — AC/DC adapter</div>
+        </div>
+        <div class="port-row">
+          <div class="port-indicator" style="background:var(--text-dim);border-radius:50%;width:6px;height:6px;"></div>
+          <div class="port-name">Reset Pinhole</div>
+          <div class="port-desc">Factory reset — last resort only</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout note fade-in">
+    <div class="callout-icon">i</div>
+    <div class="callout-content"><strong>Your unit</strong> is the Solo PRO HDMI model. It has an HDMI 2.0 input (not SDI). The SDI model looks identical externally; confirm by checking the About screen which shows your unit name 2449-487.</div>
+  </div>
+</div>
+
+<!-- BOX CONTENTS -->
+<div class="section fade-in" id="box">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-title">Box Contents</div>
+      <div class="section-sub">Everything in the package — verify before first use</div>
+    </div>
+  </div>
+
+  <table class="data-table fade-in">
+    <thead><tr><th>Item</th><th>Details</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Solo PRO HDMI Unit</td><td>Main encoding device in teal protective sleeve/carrier</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>AC/DC Adapter (16V/4A)</td><td>2.1mm right-angle connector, 1.5m cable. International plug adapters included.</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>HDMI Cable</td><td>For connecting camera to the HDMI 2.0 input</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>USB-C Power Cable</td><td>Alternative power input — requires 45W+ USB-C PD source</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>Protective Sleeve</td><td>Teal carrier with modem pockets and cable channels</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>USB L-Cables / Y-Cable</td><td>For routing USB modems through the carrier to USB-A ports</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>Quick Start Card</td><td>Contains S/N starting with 3S and initial setup steps</td><td><span class="badge teal">Included</span></td></tr>
+      <tr><td>USB Cellular Modems</td><td>NOT included — must be purchased separately</td><td><span class="badge red">Separate</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn fade-in">
+    <div class="callout-icon">!</div>
+    <div class="callout-content"><strong>Modems are not included.</strong> Purchase the LiveU Solo Connect 2-modem or 4-modem kit, or use compatible third-party Huawei/ZTE USB modems with your own carrier SIM cards.</div>
+  </div>
+
+  <div class="callout note fade-in">
+    <div class="callout-icon">i</div>
+    <div class="callout-content"><strong>Your Serial Number:</strong> 3S2449-48711 — needed to register on the portal. Also visible on the About screen of the unit itself.</div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div class="section fade-in" id="setup">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div>
+      <div class="section-title">First-Time Setup</div>
+      <div class="section-sub">Account creation, unit registration, and LRT activation</div>
+    </div>
+  </div>
+  <p>Before streaming, you need a LiveU Solo account and your unit registered to it. This is a one-time process. After registration, the unit remains linked permanently.</p>
+  <h2>Step-by-Step Registration</h2>
+  <div class="steps fade-in">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Open the Portal</div><div class="step-body">Go to <strong>https://solo.liveu.tv</strong> in any browser on any device.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Register as New User</div><div class="step-body">Click "New User". Fill in name, email, and password. Accept terms and complete CAPTCHA.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Verify Your Email</div><div class="step-body">Check your inbox for a verification email. Click the link to activate your account.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Log In</div><div class="step-body">Return to solo.liveu.tv and sign in with your credentials.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Add Your Unit</div><div class="step-body">In "Add Solo Unit", enter serial number <strong>3S2449-48711</strong> and click Add.</div></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">Activate LRT Service</div><div class="step-body">If using third-party SIM data, purchase an LRT subscription. Solo Connect kit includes LRT automatically.</div></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-content"><div class="step-title">Name Your Unit</div><div class="step-body">Assign a recognisable name. Your current unit name is <strong>2449-487</strong>.</div></div></div>
+    <div class="step"><div class="step-num">8</div><div class="step-content"><div class="step-title">Select LRT Zone</div><div class="step-body">Choose the geographic region for your primary operations. Can be changed anytime.</div></div></div>
+  </div>
+  <div class="callout imp fade-in">
+    <div class="callout-icon">!</div>
+    <div class="callout-content"><strong>LRT Subscription required for bonding.</strong> Without an active LRT plan, the Solo PRO can only stream over a single network connection. LRT is available monthly or annually from LiveU.</div>
+  </div>
+</div>
+
+<!-- POWER & NAV -->
+<div class="section fade-in" id="power">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div>
+      <div class="section-title">Power & Navigation</div>
+      <div class="section-sub">Booting, shutdown, menus, and Home screen indicators</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div>
+      <h2>Powering On</h2>
+      <p>Hold the power button for <strong>~2 seconds</strong>. The LiveU logo appears, then the boot sequence begins. The unit connects to all configured interfaces during boot. Full boot takes <strong>30–60 seconds</strong>. Ready when Home screen appears with network bars.</p>
+      <div class="callout tip">
+        <div class="callout-icon">✓</div>
+        <div class="callout-content"><strong>First boot:</strong> Charge the internal battery for at least 4 hours. Battery provides up to 3 hours standalone. Use AC adapter in fixed locations.</div>
+      </div>
+      <h2>Safe Shutdown</h2>
+      <p>Hold power button for <strong>5 seconds</strong>. A progress bar appears. Wait for full power-off before disconnecting cables.</p>
+      <div class="callout warn">
+        <div class="callout-icon">!</div>
+        <div class="callout-content"><strong>Always stop stream first.</strong> Cutting power mid-stream terminates broadcast abruptly and may cause errors at the destination platform.</div>
+      </div>
+    </div>
+    <div>
+      <h2>Menu Structure</h2>
+      <div class="panel-box">
+        <div class="panel-title">On-Screen Menu Tree</div>
+        <div class="port-list">
+          <div class="port-row"><div class="port-indicator" style="background:var(--teal);"></div><div class="port-name" style="font-weight:700;">HOME SCREEN</div></div>
+          <div class="port-row" style="padding-left:28px;"><div class="port-indicator" style="background:var(--border2);"></div><div class="port-name">INTERFACES</div><div class="port-desc">WiFi, ETH, USB modems</div></div>
+          <div class="port-row" style="padding-left:28px;"><div class="port-indicator" style="background:var(--border2);"></div><div class="port-name">STREAM SETTINGS</div><div class="port-desc">Bitrate, codec, res</div></div>
+          <div class="port-row" style="padding-left:28px;"><div class="port-indicator" style="background:var(--border2);"></div><div class="port-name">ABOUT</div><div class="port-desc">S/N, SW version, MAC</div></div>
+          <div class="port-row" style="padding-left:28px;"><div class="port-indicator" style="background:var(--border2);"></div><div class="port-name">SHUTDOWN</div><div class="port-desc">Safe power off</div></div>
+        </div>
+      </div>
+      <h2 style="margin-top:20px;">Home Screen Indicators</h2>
+      <table class="data-table">
+        <thead><tr><th>Colour</th><th>Interface State</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge green">Green</span></td><td>Connected and transmitting</td></tr>
+          <tr><td><span class="badge amber">Yellow</span></td><td>Enabled but not connected</td></tr>
+          <tr><td>Gray</td><td>Disabled or modem absent</td></tr>
+          <tr><td><span class="badge red">Red</span></td><td>Error / connection lost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- NETWORK -->
+<div class="section fade-in" id="network">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div>
+      <div class="section-title">Network Configuration</div>
+      <div class="section-sub">WiFi, Ethernet, and USB cellular modem setup</div>
+    </div>
+  </div>
+  <p>The Solo PRO supports up to <strong>6 simultaneous connections</strong>: WiFi, Ethernet, and up to 4 USB modems. All run concurrently with LRT bonding their bandwidth. Configure each from the on-screen Interfaces menu.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div>
+      <h2>WiFi Setup</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Open Interfaces</div><div class="step-body">From Home, scroll to Interfaces → press jog wheel.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Select WiFi</div><div class="step-body">Scroll to WiFi at the top of the list → press to enter.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Enable & Scan</div><div class="step-body">Toggle ON. Unit scans and lists nearby SSIDs.</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Enter Password</div><div class="step-body">On-screen keyboard: jog to select characters, Play to confirm each.</div></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Confirm</div><div class="step-body">WiFi bar turns green on Home screen when connected.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Ethernet</h2>
+      <p>Connect an Ethernet cable from your router/switch to the RJ-45 port on the left panel. With DHCP (standard on most networks), the unit auto-configures — no setup needed. Ethernet bar turns green automatically.</p>
+      <p>For static IP: <code style="font-family:'Space Mono',monospace;font-size:0.75rem;background:var(--bg3);padding:2px 6px;border-radius:4px;">Interfaces → Ethernet → Manual</code> then enter IP, subnet, gateway, DNS.</p>
+      <h2>USB Cellular Modems</h2>
+      <p>Insert compatible USB modems into the USB-A ports. The unit auto-detects supported modems. Solo Connect modems activate automatically after subscription is confirmed on the portal.</p>
+      <div class="callout note">
+        <div class="callout-icon">i</div>
+        <div class="callout-content"><strong>SIM activation wait:</strong> After activating Solo Connect on the portal, wait 1–2 hours for LiveU to activate the SIMs on their network side.</div>
+      </div>
+      <div class="callout tip">
+        <div class="callout-icon">✓</div>
+        <div class="callout-content"><strong>Modem compatibility:</strong> Huawei E8372 series confirmed compatible. Full list at solohelp.liveu.tv. For 4 modems, use the Y-cable kit <code style="font-size:0.7rem;">LU-YCBL-KIT-02</code>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAMERA -->
+<div class="section fade-in" id="camera">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div>
+      <div class="section-title">Camera Input</div>
+      <div class="section-sub">HDMI 2.0 connection, supported formats, and signal verification</div>
+    </div>
+  </div>
+  <p>Your Solo PRO HDMI model accepts video via the <strong>HDMI 2.0 input</strong> on the right panel. Connect your camera's HDMI output using an HDMI cable. The unit auto-detects input resolution and format.</p>
+  <h2>Supported Input Formats</h2>
+  <table class="data-table fade-in">
+    <thead><tr><th>Resolution</th><th>Frame Rates</th><th>Use Case</th></tr></thead>
+    <tbody>
+      <tr><td>4K (3840×2160)</td><td>24, 25, 30, 50, 60 fps</td><td>Broadcast quality — requires HDMI 2.0 cable</td></tr>
+      <tr><td>1080p Full HD</td><td>24, 25, 30, 50, 60 fps</td><td>Standard broadcast format — recommended for most</td></tr>
+      <tr><td>1080i Interlaced</td><td>50, 60 fields/sec</td><td>Legacy broadcast cameras</td></tr>
+      <tr><td>720p HD</td><td>50, 60 fps</td><td>Social media / lower bandwidth</td></tr>
+      <tr><td>PAL 576i</td><td>25 fps</td><td>Standard definition PAL</td></tr>
+      <tr><td>NTSC 480i</td><td>30 fps</td><td>Standard definition NTSC</td></tr>
+    </tbody>
+  </table>
+  <h2>Camera Checklist</h2>
+  <ul class="guide fade-in">
+    <li>Set camera to output a clean HDMI signal. Disable on-screen menus and overlays.</li>
+    <li>Use HDMI 2.0 rated cable for 4K. Standard HDMI is fine for 1080p.</li>
+    <li>Ensure camera HDMI output is enabled and resolution is in the supported list above.</li>
+    <li>Disable any setting that powers off HDMI when the camera screen is folded.</li>
+    <li>Detected input resolution will appear on the Solo PRO Home screen once signal is present.</li>
+    <li>Audio is carried over HDMI automatically — encoded as stereo AAC-LC.</li>
+    <li>iPhone as source: use Lightning/USB-C to HDMI adapter, set to video mirroring.</li>
+  </ul>
+  <div class="callout warn fade-in">
+    <div class="callout-icon">!</div>
+    <div class="callout-content"><strong>No signal on Home screen?</strong> (1) Check HDMI cable at both ends. (2) Confirm camera is on and HDMI output active. (3) Verify resolution is in the supported list. (4) Try a different HDMI cable.</div>
+  </div>
+</div>
+
+<!-- PORTAL -->
+<div class="section fade-in" id="portal">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div>
+      <div class="section-title">Portal Configuration</div>
+      <div class="section-sub">solo.liveu.tv — destinations, settings, and remote control</div>
+    </div>
+  </div>
+  <p>The portal at <strong>solo.liveu.tv</strong> runs in any browser with no installation. Your unit must be connected to the internet for the portal to communicate with it.</p>
+  <h2>Portal Dashboard Elements</h2>
+  <table class="data-table fade-in">
+    <thead><tr><th>Element</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Unit Name</td><td>Your unit identifier (2449-487) — useful in multi-unit accounts</td></tr>
+      <tr><td>Unit Status</td><td>READY (online, idle) · STREAMING (live) · OFFLINE (no internet)</td></tr>
+      <tr><td>Start / Stop</td><td>Remote stream control equivalent to pressing Play on the unit</td></tr>
+      <tr><td>Interfaces Panel</td><td>Real-time per-interface status: signal, throughput, latency</td></tr>
+      <tr><td>Bitrate Graph</td><td>Live graph of outgoing bitrate per link and total aggregate</td></tr>
+      <tr><td>Settings Gear</td><td>Video encoding, audio, destinations, and unit preferences</td></tr>
+      <tr><td>Submit Logs</td><td>Send diagnostic data directly to LiveU support</td></tr>
+    </tbody>
+  </table>
+  <h2>Adding a Streaming Destination</h2>
+  <div class="steps fade-in">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Open Unit Settings</div><div class="step-body">Click the settings gear icon next to your unit in the portal.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Select Destination Type</div><div class="step-body">YouTube Live, Facebook Live, Twitter/X, custom RTMP, SRT, or other platforms.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Enter Credentials</div><div class="step-body">For RTMP: paste the ingest URL and stream key from your platform's live settings. For YouTube/Facebook: connect via OAuth.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Set Output Profile</div><div class="step-body">Choose streaming resolution and target bitrate to match your available upload bandwidth.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Save</div><div class="step-body">Click Save. The destination is stored and available immediately.</div></div></div>
+  </div>
+  <div class="callout tip fade-in">
+    <div class="callout-icon">✓</div>
+    <div class="callout-content"><strong>Pre-configure all destinations before the event.</strong> Set up YouTube, Facebook, and RTMP well in advance. On event day: select destination → click Start. Eliminates key-entry errors under pressure.</div>
+  </div>
+</div>
+
+<!-- STREAMING -->
+<div class="section fade-in" id="streaming">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div>
+      <div class="section-title">Live Streaming</div>
+      <div class="section-sub">Pre-stream checklist, going live, monitoring, and stopping</div>
+    </div>
+  </div>
+
+  <h2>Pre-Stream Checklist</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;" class="fade-in">
+    <div class="callout tip" style="margin:0;"><div class="callout-icon">✓</div><div class="callout-content">Unit powered on, Home screen shows READY</div></div>
+    <div class="callout tip" style="margin:0;"><div class="callout-icon">✓</div><div class="callout-content">At least one interface connected and green</div></div>
+    <div class="callout tip" style="margin:0;"><div class="callout-icon">✓</div><div class="callout-content">Camera HDMI connected, resolution visible</div></div>
+    <div class="callout tip" style="margin:0;"><div class="callout-icon">✓</div><div class="callout-content">Portal shows READY, destination configured</div></div>
+    <div class="callout tip" style="margin:0;"><div class="callout-icon">✓</div><div class="callout-content">Battery charged or AC adapter connected</div></div>
+    <div class="callout tip" style="margin:0;"><div class="callout-icon">✓</div><div class="callout-content">Test stream verified at destination</div></div>
+  </div>
+
+  <h2>Streaming Workflow</h2>
+  <div class="diagram-wrap fade-in">
+    <div class="diagram-title">End-to-End Workflow</div>
+    <div class="workflow">
+      <div class="wf-step" style="border-top:3px solid var(--red);">
+        <div class="wf-step-num" style="background:var(--red);">1</div>
+        <div class="wf-step-title">Power On</div>
+        <div class="wf-step-body">Hold power button 2 seconds</div>
+      </div>
+      <div class="wf-step" style="border-top:3px solid var(--teal);">
+        <div class="wf-step-num" style="background:var(--teal);">2</div>
+        <div class="wf-step-title">Connect Camera</div>
+        <div class="wf-step-body">HDMI from camera to Solo PRO</div>
+      </div>
+      <div class="wf-step" style="border-top:3px solid #0F3460;">
+        <div class="wf-step-num" style="background:#0F3460;">3</div>
+        <div class="wf-step-title">Set Up Network</div>
+        <div class="wf-step-body">WiFi / Ethernet / Modems</div>
+      </div>
+      <div class="wf-step" style="border-top:3px solid #7B2FBE;">
+        <div class="wf-step-num" style="background:#7B2FBE;">4</div>
+        <div class="wf-step-title">Open Portal</div>
+        <div class="wf-step-body">solo.liveu.tv in browser</div>
+      </div>
+      <div class="wf-step" style="border-top:3px solid var(--amber);">
+        <div class="wf-step-num" style="background:var(--amber);">5</div>
+        <div class="wf-step-title">Configure Dest.</div>
+        <div class="wf-step-body">YouTube / Facebook / RTMP</div>
+      </div>
+      <div class="wf-step" style="border-top:3px solid var(--green);">
+        <div class="wf-step-num" style="background:var(--green);color:#000;">6</div>
+        <div class="wf-step-title">Go LIVE</div>
+        <div class="wf-step-body">Press Play or Start in Portal</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Starting the Stream</h2>
+  <p><strong>From the Portal:</strong> Click Start on your unit's row. Stream begins within seconds. Status changes to STREAMING.</p>
+  <p><strong>From the Unit:</strong> Short-press the Play/Stream button. Home screen displays STREAMING and bitrate activates.</p>
+
+  <h2>Stopping the Stream</h2>
+  <p>Click Stop in the portal, or short-press Play on the unit. Always confirm STREAMING status has cleared before disconnecting cables or shutting down.</p>
+
+  <div class="callout note fade-in">
+    <div class="callout-icon">i</div>
+    <div class="callout-content"><strong>Expected stream latency:</strong> LRT introduces 2–10 seconds between the live scene and what viewers see. This is deliberate — the buffer enables error recovery. Adjust the LRT latency slider in portal Stream Settings to trade delay for resilience.</div>
+  </div>
+</div>
+
+<!-- VIDEO & AUDIO -->
+<div class="section fade-in" id="av">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <div class="section-title">Video & Audio</div>
+      <div class="section-sub">Codec, resolution, bitrate, and audio configuration</div>
+    </div>
+  </div>
+  <h2>H.264 vs HEVC (H.265)</h2>
+  <div class="card-grid" style="grid-template-columns:1fr 1fr;" class="fade-in">
+    <div class="card" style="border-top:2px solid var(--text-dim);">
+      <div class="card-title">H.264</div>
+      <div class="card-body">Standard codec. Compatible with all streaming platforms at the RTMP endpoint. Higher bandwidth required for equivalent quality. Recommended for 1080p and below on most platforms.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--teal);">
+      <div class="card-title">HEVC (H.265) <span class="badge teal">Add-on</span></div>
+      <div class="card-body">Half the bandwidth of H.264 for equivalent quality, or double the quality at the same bandwidth. Required for practical 4K streaming. Subscription add-on from LiveU.</div>
+    </div>
+  </div>
+
+  <h2>Recommended Settings by Use Case</h2>
+  <table class="rec-table fade-in">
+    <thead><tr><th>Use Case</th><th>Resolution</th><th>Codec</th><th>Target Bitrate</th><th>Min Upload</th></tr></thead>
+    <tbody>
+      <tr><td>News / ENG</td><td>1080p30</td><td>H.264</td><td>3–5 Mbps</td><td>4–6 Mbps</td></tr>
+      <tr><td>Live Sports</td><td>1080p60</td><td>H.264</td><td>5–8 Mbps</td><td>7–10 Mbps</td></tr>
+      <tr><td>Broadcast 4K</td><td>4K30</td><td>HEVC</td><td>8–12 Mbps</td><td>10–15 Mbps</td></tr>
+      <tr><td>Low Bandwidth</td><td>720p30</td><td>H.264 / HEVC</td><td>1.5–3 Mbps</td><td>2–4 Mbps</td></tr>
+      <tr><td>Social / Mobile</td><td>1080p30</td><td>H.264</td><td>2–4 Mbps</td><td>3–5 Mbps</td></tr>
+      <tr><td>High Motion 4K60</td><td>4K60</td><td>HEVC</td><td>15–20 Mbps</td><td>20+ Mbps</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Audio</h2>
+  <p>Audio is carried over HDMI and encoded as <strong>stereo AAC-LC</strong>. Recommended bitrate: <strong>128 kbps</strong>. Set audio levels at source (camera/mixer) before going live — the Solo PRO does not adjust audio levels internally. Configure in portal Stream Settings.</p>
+
+  <div class="callout tip fade-in">
+    <div class="callout-icon">✓</div>
+    <div class="callout-content"><strong>Adaptive bitrate:</strong> LRT dynamically lowers video bitrate when bandwidth drops to keep the stream alive. Set your target at 60–70% of measured available upload to leave headroom for fluctuations.</div>
+  </div>
+</div>
+
+<!-- LRT -->
+<div class="section fade-in" id="lrt">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div>
+      <div class="section-title">LRT Technology</div>
+      <div class="section-sub">How LiveU Reliable Transport works in practice</div>
+    </div>
+  </div>
+  <p style="font-style:italic;color:var(--teal);font-size:0.9rem;margin-bottom:20px;">Understanding LRT makes you a better field operator. It is not a simple load-balancer — it is a purpose-built protocol optimised specifically for live video under real-world network conditions.</p>
+
+  <div class="diagram-wrap fade-in">
+    <div class="diagram-title">LRT Core Mechanism</div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:8px;">
+          <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-bottom:6px;">INPUT</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:4px;">Camera Signal</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);">Encoded H.264 / HEVC stream</div>
+        </div>
+        <div style="text-align:center;color:var(--text-dim);font-size:0.8rem;margin:6px 0;">↓ Split into packets</div>
+        <div style="background:var(--navy);border:1px solid rgba(0,200,212,0.25);border-radius:8px;padding:16px;">
+          <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--teal);margin-bottom:6px;">LRT ENGINE</div>
+          <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.5;">Distributes packets across all active links simultaneously. FEC adds redundant packets. Dynamic allocation shifts load per link quality.</div>
+        </div>
+      </div>
+      <div style="font-size:2rem;color:var(--text-dim);">→</div>
+      <div style="flex:1;min-width:200px;">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:6px;font-size:0.78rem;">
+          <div style="color:var(--green);font-weight:600;margin-bottom:2px;">Link 1 (WiFi)</div>
+          <div style="color:var(--text-dim);">Some packets</div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:6px;font-size:0.78rem;">
+          <div style="color:var(--teal);font-weight:600;margin-bottom:2px;">Link 2 (Ethernet)</div>
+          <div style="color:var(--text-dim);">Some packets</div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:6px;font-size:0.78rem;">
+          <div style="color:var(--amber);font-weight:600;margin-bottom:2px;">Link 3 (Modem 1)</div>
+          <div style="color:var(--text-dim);">Some packets</div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:0.78rem;">
+          <div style="color:var(--red);font-weight:600;margin-bottom:2px;">Link 4 (Modem 2)</div>
+          <div style="color:var(--text-dim);">Some packets</div>
+        </div>
+      </div>
+      <div style="font-size:2rem;color:var(--text-dim);">→</div>
+      <div style="flex:1;min-width:160px;">
+        <div style="background:rgba(0,200,212,0.06);border:1px solid rgba(0,200,212,0.25);border-radius:8px;padding:16px;margin-bottom:8px;">
+          <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--teal);margin-bottom:6px;">LRT CLOUD</div>
+          <div style="font-size:0.78rem;color:var(--text-dim);line-height:1.5;">Resequences packets. Applies FEC recovery. Assembles into one smooth stream.</div>
+        </div>
+        <div style="text-align:center;color:var(--text-dim);font-size:0.8rem;margin:4px 0;">↓</div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;">
+          <div style="color:var(--white);font-weight:600;font-size:0.82rem;">YouTube / Facebook</div>
+          <div style="color:var(--text-dim);font-size:0.7rem;margin-top:2px;">Clean, stable stream</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>LRT Key Capabilities</h2>
+  <div class="lrt-features fade-in">
+    <div class="lrt-feature"><div class="lrt-feature-title">Forward Error Correction</div><div class="lrt-feature-body">Redundant packets allow reconstruction of lost data without retransmission — eliminates glitches from dropped packets.</div></div>
+    <div class="lrt-feature"><div class="lrt-feature-title">Dynamic Allocation</div><div class="lrt-feature-body">Continuously monitors each link's bandwidth and shifts load proportionally in real time.</div></div>
+    <div class="lrt-feature"><div class="lrt-feature-title">Network Switching</div><div class="lrt-feature-body">Seamlessly transitions between cellular towers or network types without dropping the stream.</div></div>
+    <div class="lrt-feature"><div class="lrt-feature-title">Packet Reordering</div><div class="lrt-feature-body">Packets arriving out of sequence due to latency differences across links are correctly resequenced at the cloud.</div></div>
+    <div class="lrt-feature"><div class="lrt-feature-title">Configurable Latency</div><div class="lrt-feature-body">Adjust buffer in portal. Higher latency = more FEC recovery. Lower latency = less viewer delay but less resilience.</div></div>
+  </div>
+</div>
+
+<!-- ADVANCED -->
+<div class="section fade-in" id="advanced">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div>
+      <div class="section-title">Advanced & Maintenance</div>
+      <div class="section-sub">Firmware, logs, factory reset, and Stream Tools</div>
+    </div>
+  </div>
+  <h2>Firmware Updates</h2>
+  <p>The Solo PRO updates automatically when connected to the internet with auto-update enabled. Your current version is <strong>10.6.4.C3685.G</strong>. To check manually: portal → unit settings → Firmware. Updates download in background and apply on next power cycle.</p>
+  <div class="callout warn fade-in"><div class="callout-icon">!</div><div class="callout-content"><strong>Never disconnect power during a firmware update.</strong> Wait for the unit to restart fully.</div></div>
+
+  <h2>Submitting Diagnostic Logs</h2>
+  <p>For persistent issues, navigate to your unit in the portal and use <strong>Submit Logs</strong>. Diagnostic data is sent directly to LiveU's support team at solo.help@liveu.tv.</p>
+
+  <h2>Factory Reset</h2>
+  <p>Insert a pin into the reset pinhole on the left panel and hold for <strong>more than 10 seconds</strong> while powered on. The unit restarts with default settings — stored WiFi passwords and custom configs are erased.</p>
+  <div class="callout imp fade-in"><div class="callout-icon">!</div><div class="callout-content"><strong>Factory reset does NOT remove the unit from your portal account.</strong> LRT subscription stays active. You only lose local credentials and on-device configurations.</div></div>
+
+  <h2>Solo Stream Tools</h2>
+  <p>A cloud-based production layer accessible from the portal. Adds real-time lower thirds, graphic overlays, audio volume controls, and multi-destination streaming. No additional hardware required — operates on the stream at the cloud level.</p>
+</div>
+
+<!-- TROUBLESHOOTING -->
+<div class="section fade-in" id="trouble">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div>
+      <div class="section-title">Troubleshooting</div>
+      <div class="section-sub">Common problems and their solutions — click to expand</div>
+    </div>
+  </div>
+
+  <div class="accordion fade-in" id="accordion">
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Unit shows OFFLINE in portal</div>
+      </div>
+      <div class="acc-body">At least one network interface must be connected. Check the Home screen for any green interface bar. Verify WiFi password is correct, Ethernet cable is plugged in, and SIM cards in USB modems are active. The unit cannot receive portal commands without an internet connection.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Stream drops frequently or is unstable</div>
+      </div>
+      <div class="acc-body">Total available upload bandwidth is insufficient. Add more network interfaces or reduce target bitrate in portal Stream Settings. Verify your LRT subscription is active — without it, the unit streams over a single link only. Check that no individual interface is constantly showing red on the portal's bitrate graph.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">No video signal detected on Home screen</div>
+      </div>
+      <div class="acc-body">Check HDMI cable is firmly seated at both ends. Confirm the camera is powered on and HDMI output is enabled in the camera's settings. Verify the camera's output resolution is in the supported format list (Section 07). Test with a different HDMI cable. On some cameras, HDMI output must be explicitly enabled from the camera menu.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">USB modems not recognised by the unit</div>
+      </div>
+      <div class="acc-body">Confirm your modem model is on LiveU's compatibility list at solohelp.liveu.tv. Re-seat the modem by removing and reinserting. For Solo Connect kits, allow 1–2 hours after portal activation for LiveU's team to activate the SIM cards on their network. The modem bar will turn green once activation is complete.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Battery drains very quickly</div>
+      </div>
+      <div class="acc-body">Multiple USB modems and 4K operation draw substantial power simultaneously. Connect the AC/DC adapter whenever possible and use the internal battery only for genuine field/mobile use. The internal battery provides approximately 3 hours maximum under combined load. Keep the DC adapter with you in the field as a backup.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Cannot log into the portal</div>
+      </div>
+      <div class="acc-body">Verify your email and password at solo.liveu.tv. Use Forgot Password to reset. Ensure the email address you registered with was verified via the activation email that was sent at signup. If you previously used the original Solo, note that credentials may differ.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">WiFi keeps disconnecting</div>
+      </div>
+      <div class="acc-body">Move closer to the access point. Check for RF interference from other devices or equipment. Use the 5GHz band if available, as it typically has less interference. For critical deployments always prefer wired Ethernet over WiFi — it eliminates an entire category of potential failures.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Stream quality poor despite good bandwidth</div>
+      </div>
+      <div class="acc-body">Increase the target bitrate in portal Stream Settings. Verify source video quality from the camera — the Solo PRO cannot improve low-quality camera output. Ensure the HEVC add-on subscription is active if using HEVC mode. Check FEC and latency settings in the portal for balance adjustments.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Portal shows streaming but destination shows nothing</div>
+      </div>
+      <div class="acc-body">Verify the RTMP URL and stream key in portal destination settings are correct and match what the platform provided. The destination platform may need 5–15 seconds to begin displaying the stream. Check the platform's own live dashboard for errors. YouTube in particular sometimes shows a 30-second delay before confirming stream receipt.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-icon">+</div>
+        <div class="acc-label">Unit gets hot during extended use</div>
+      </div>
+      <div class="acc-body">Ensure adequate ventilation around the unit. Do not operate inside a completely enclosed bag. The operating temperature limit is 0°C to 40°C. The carrier sleeve is designed to allow some airflow — position the unit in its sleeve with the display facing outward in warm conditions.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;padding:16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;">
+    <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-bottom:10px;letter-spacing:0.1em;text-transform:uppercase;">Support Contacts</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <div><div style="font-size:0.72rem;color:var(--text-dim);">Email</div><div style="font-size:0.85rem;color:var(--teal);">solo.help@liveu.tv</div></div>
+      <div><div style="font-size:0.72rem;color:var(--text-dim);">Help Centre</div><div style="font-size:0.85rem;color:var(--teal);">solohelp.liveu.tv</div></div>
+      <div><div style="font-size:0.72rem;color:var(--text-dim);">Portal</div><div style="font-size:0.85rem;color:var(--teal);">solo.liveu.tv</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SPECS -->
+<div class="section fade-in" id="specs">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <div>
+      <div class="section-title">Specifications</div>
+      <div class="section-sub">Full hardware and software reference</div>
+    </div>
+  </div>
+
+  <div class="spec-group fade-in">
+    <div class="spec-group-title">Video & Encoding</div>
+    <div class="spec-row"><div class="spec-label">Model</div><div class="spec-val">Solo PRO HDMI</div></div>
+    <div class="spec-row"><div class="spec-label">Video Input</div><div class="spec-val">HDMI 2.0</div></div>
+    <div class="spec-row"><div class="spec-label">Max Resolution</div><div class="spec-val">4K (3840×2160) at 60 fps</div></div>
+    <div class="spec-row"><div class="spec-label">Supported Formats</div><div class="spec-val">4Kp60/50/30/25/24 · 1080p60/50/30/25/24 · 1080i60/50 · 720p60/50 · PAL · NTSC</div></div>
+    <div class="spec-row"><div class="spec-label">Video Encoder</div><div class="spec-val">HEVC (H.265) and H.264</div></div>
+    <div class="spec-row"><div class="spec-label">Max Bitrate</div><div class="spec-val">20 Mbps</div></div>
+    <div class="spec-row"><div class="spec-label">Audio Encoder</div><div class="spec-val">AAC-LC stereo</div></div>
+  </div>
+
+  <div class="spec-group fade-in">
+    <div class="spec-group-title">Connectivity</div>
+    <div class="spec-row"><div class="spec-label">Wired Network</div><div class="spec-val">RJ-45 Ethernet</div></div>
+    <div class="spec-row"><div class="spec-label">Wireless</div><div class="spec-val">WiFi 802.11 a/b/g/n/ac · internal MIMO antennas</div></div>
+    <div class="spec-row"><div class="spec-label">USB Ports</div><div class="spec-val">2 × USB-A 2.0 (modem data and power)</div></div>
+    <div class="spec-row"><div class="spec-label">USB-C</div><div class="spec-val">Power input only · 45W minimum USB-C PD</div></div>
+    <div class="spec-row"><div class="spec-label">External Modems</div><div class="spec-val">2 standard · up to 4 via Y-cable kit (LU-YCBL-KIT-02)</div></div>
+    <div class="spec-row"><div class="spec-label">Cellular</div><div class="spec-val">4G LTE and 5G via external USB modems</div></div>
+    <div class="spec-row"><div class="spec-label">Max Bonded Links</div><div class="spec-val">6 (4 cellular + WiFi + Ethernet)</div></div>
+    <div class="spec-row"><div class="spec-label">Streaming Protocol</div><div class="spec-val">LRT (LiveU Reliable Transport) → RTMP / SRT at destination</div></div>
+  </div>
+
+  <div class="spec-group fade-in">
+    <div class="spec-group-title">Hardware</div>
+    <div class="spec-row"><div class="spec-label">Display</div><div class="spec-val">2.2" colour LCD</div></div>
+    <div class="spec-row"><div class="spec-label">Controls</div><div class="spec-val">Jog wheel · Play/Stream · Power · Back</div></div>
+    <div class="spec-row"><div class="spec-label">Internal Battery</div><div class="spec-val">Lithium-ion · up to 3 hours operation</div></div>
+    <div class="spec-row"><div class="spec-label">Primary Power</div><div class="spec-val">DC 16V/4A (2.1mm connector)</div></div>
+    <div class="spec-row"><div class="spec-label">Alternate Power</div><div class="spec-val">USB-C · 45W+ Power Delivery</div></div>
+    <div class="spec-row"><div class="spec-label">Operating Temp.</div><div class="spec-val">0°C to 40°C</div></div>
+    <div class="spec-row"><div class="spec-label">Storage Temp.</div><div class="spec-val">−20°C to 60°C · under 80% RH</div></div>
+  </div>
+
+  <div class="spec-group fade-in" style="border:2px solid rgba(0,200,212,0.3);">
+    <div class="spec-group-title" style="background:rgba(0,200,212,0.08);color:var(--teal);">Your Unit</div>
+    <div class="spec-row"><div class="spec-label">Unit Name</div><div class="spec-val" style="color:var(--teal);font-weight:600;">2449-487</div></div>
+    <div class="spec-row"><div class="spec-label">Serial Number</div><div class="spec-val" style="color:var(--teal);font-weight:600;">3S2449-48711</div></div>
+    <div class="spec-row"><div class="spec-label">Software Version</div><div class="spec-val">10.6.4.C3685.G</div></div>
+    <div class="spec-row"><div class="spec-label">Active Services</div><div class="spec-val">Video Cloud Bc</div></div>
+    <div class="spec-row"><div class="spec-label">ETH1 MAC</div><div class="spec-val" style="font-family:'Space Mono',monospace;font-size:0.75rem;">78:51:0c:02:f9:...</div></div>
+  </div>
+</div>
+
+<!-- PRO TIPS -->
+<div class="section fade-in" id="tips">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <div>
+      <div class="section-title">Pro Tips</div>
+      <div class="section-sub">Expert field guidance for reliable, professional broadcasts</div>
+    </div>
+  </div>
+
+  <div style="display:grid;gap:10px;" class="fade-in">
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Pre-Event Network Survey.</strong> Power on at your broadcast location at least 30 minutes before going live. Check all interface bars in the portal. Note signal strengths and reposition if weak. This one habit prevents most on-air failures.</div></div>
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Always Do a Test Stream.</strong> Run a test stream 15–30 minutes before every event without exception. Verify video, audio levels, and stream quality at the destination. This catches configuration issues before they matter.</div></div>
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Set Bitrate to 65% of Available Upload.</strong> Real-world bandwidth under load is always lower than a speed test maximum. Targeting 65% leaves headroom for fluctuations and prevents LRT from constantly having to throttle.</div></div>
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Carrier Diversity for Modems.</strong> Use SIM cards from different cellular carriers in your two modems. If both modems use the same carrier and that tower goes down, you lose both links simultaneously. Different carriers on different towers eliminate this single point of failure entirely.</div></div>
+    <div class="callout warn"><div class="callout-icon">!</div><div class="callout-content"><strong>Strict Shutdown Protocol.</strong> Always: Stop stream → Hold power 5 seconds → Wait for full shutdown. Never yank the power cable. This sequence protects both the stream destination state and the device firmware. No exceptions.</div></div>
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Use AC Power for Fixed Deployments.</strong> Reserve the internal battery for genuine field/mobile use. In venues with power access, always run on the AC/DC adapter. This eliminates unexpected shutdown risk entirely.</div></div>
+    <div class="callout note"><div class="callout-icon">i</div><div class="callout-content"><strong>Keep Firmware Current.</strong> LiveU regularly pushes LRT algorithm improvements and stability fixes. Enable automatic updates in the portal and apply them before major events.</div></div>
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Portal on Your Phone.</strong> Bookmark solo.liveu.tv on your mobile browser. You can stop a runaway stream, switch destinations, and check interface status from your phone without any app. No installation needed.</div></div>
+    <div class="callout note"><div class="callout-icon">i</div><div class="callout-content"><strong>Plan for Destination Latency.</strong> YouTube adds 10–30 seconds of processing latency beyond the LRT delay. Plan production cues accordingly — on-camera talent should not react to viewer chat before viewers see the action.</div></div>
+    <div class="callout tip"><div class="callout-icon">✓</div><div class="callout-content"><strong>Cable Management in the Sleeve.</strong> Route USB modem cables through the carrier's designated channels. Secure HDMI and power cables so they cannot be accidentally pulled during live operation. A disconnected cable on air is entirely avoidable.</div></div>
+  </div>
+
+  <h2 style="margin-top:32px;">Quick Reference Card</h2>
+  <div class="qref fade-in">
+    <div>
+      <div class="qref-group-title">Essential Controls</div>
+      <div class="qref-item"><span class="qref-key">Power ON</span><span class="qref-val">Hold 2 seconds</span></div>
+      <div class="qref-item"><span class="qref-key">Power OFF</span><span class="qref-val">Hold 5 seconds</span></div>
+      <div class="qref-item"><span class="qref-key">Start/Stop Stream</span><span class="qref-val">Short press Play</span></div>
+      <div class="qref-item"><span class="qref-key">Navigate Menu</span><span class="qref-val">Rotate jog wheel</span></div>
+      <div class="qref-item"><span class="qref-key">Select Item</span><span class="qref-val">Press jog wheel</span></div>
+      <div class="qref-item"><span class="qref-key">Back</span><span class="qref-val">Back button</span></div>
+    </div>
+    <div>
+      <div class="qref-group-title">Your Unit</div>
+      <div class="qref-item"><span class="qref-key">Unit Name</span><span class="qref-val">2449-487</span></div>
+      <div class="qref-item"><span class="qref-key">Serial Number</span><span class="qref-val">3S2449-48711</span></div>
+      <div class="qref-item"><span class="qref-key">SW Version</span><span class="qref-val">10.6.4.C3685.G</span></div>
+      <div class="qref-item"><span class="qref-key">Model</span><span class="qref-val">Solo PRO HDMI</span></div>
+    </div>
+    <div>
+      <div class="qref-group-title">Key Links</div>
+      <div class="qref-item"><span class="qref-key">Portal</span><span class="qref-val" style="color:var(--teal);">solo.liveu.tv</span></div>
+      <div class="qref-item"><span class="qref-key">Help Centre</span><span class="qref-val" style="color:var(--teal);">solohelp.liveu.tv</span></div>
+      <div class="qref-item"><span class="qref-key">Support Email</span><span class="qref-val" style="color:var(--teal);">solo.help@liveu.tv</span></div>
+      <div class="qref-item"><span class="qref-key">Min Upload (1080p)</span><span class="qref-val">4–6 Mbps</span></div>
+      <div class="qref-item"><span class="qref-key">Audio Bitrate</span><span class="qref-val">128 kbps AAC-LC</span></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-text">LiveU Solo PRO — Operator Guide &nbsp;|&nbsp; Unit: 2449-487 &nbsp;|&nbsp; S/N: 3S2449-48711</div>
+  <div class="footer-text">SW: 10.6.4.C3685.G &nbsp;|&nbsp; solo.liveu.tv</div>
+</footer>
+
+<script>
+// ── Active nav ──
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── Scroll progress ──
+window.addEventListener('scroll', () => {
+  const s = document.documentElement;
+  const pct = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// ── Intersection observer for nav ──
+const sections = document.querySelectorAll('[id]');
+const navItems = document.querySelectorAll('.nav-item');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navItems.forEach(n => {
+        n.classList.toggle('active', n.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+
+// ── Fade-in on scroll ──
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+// ── Accordion ──
+function toggleAcc(trigger) {
+  const item = trigger.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── Animated screen ──
+function updateScreen() {
+  const now = new Date();
+  const t = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  const el = document.getElementById('screen-time');
+  if (el) el.textContent = t;
+
+  const base = 4.2;
+  const jitter = (Math.random() - 0.5) * 0.4;
+  const br = Math.max(3.0, base + jitter).toFixed(1);
+  const brel = document.getElementById('screen-bitrate');
+  if (brel) brel.textContent = br + ' Mbps';
+
+  // Animate bars
+  const bars = document.querySelectorAll('#screen-bars .screen-bar');
+  if (bars.length) {
+    const heights = [
+      Math.max(20, 34 + Math.round((Math.random()-0.5)*10)),
+      Math.max(16, 28 + Math.round((Math.random()-0.5)*8)),
+      Math.max(10, 20 + Math.round((Math.random()-0.5)*8)),
+      Math.max(4, 10 + Math.round((Math.random()-0.5)*6)),
+    ];
+    bars.forEach((b,i) => b.style.height = heights[i] + 'px');
+  }
+}
+setInterval(updateScreen, 1800);
+updateScreen();
+</script>
+</body>
+</html>
